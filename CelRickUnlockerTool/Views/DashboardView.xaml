@@ -5,7 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16">
         <StackPanel>
             <TextBlock Text="Dashboard" FontSize="24" FontWeight="Bold"
                        Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
@@ -58,7 +58,7 @@
             </WrapPanel>
 
             <!-- Notice -->
-            <Border Style="{DynamicResource Card}" Margin="0,16,0,0" Background="#FF1A2332">
+            <Border Style="{DynamicResource Card}" Margin="0,16,0,0" Background="{DynamicResource SurfaceElevatedBrush}">
                 <StackPanel>
                     <TextBlock Text="Authorized Use Only" FontWeight="SemiBold"
                                Foreground="{DynamicResource WarningBrush}"/>

@@ -1,52 +1,71 @@
 <UserControl x:Class="CelRickUnlockerTool.Views.DriverManagementView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16">
         <StackPanel>
-            <TextBlock Text="Driver Management" FontSize="24" FontWeight="Bold"
+            <TextBlock Text="Drivers to Download" FontSize="24" FontWeight="Bold"
                        Foreground="{DynamicResource TextPrimaryBrush}"/>
-            <TextBlock Text="Check ADB/Fastboot availability and official driver sources"
+            <TextBlock Text="Download official ADB / Fastboot / USB drivers from manufacturer sources"
                        Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,20"/>
 
-            <Button Content="Check Drivers" Style="{DynamicResource PrimaryButton}"
+            <Button Content="Check Installed Drivers" Style="{DynamicResource PrimaryButton}"
                     Command="{Binding CheckDriversCommand}" HorizontalAlignment="Left" Margin="0,0,0,16"/>
 
             <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
                 <StackPanel>
-                    <TextBlock Text="Status" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="Driver Status" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                     <TextBlock Text="{Binding StatusText}"
                                TextWrapping="Wrap" Margin="0,8,0,0"
                                Foreground="{DynamicResource TextSecondaryBrush}"/>
-                    <TextBlock Text="ADB Driver:" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,0"/>
-                    <TextBlock Text="{Binding AdbDriverPresent, StringFormat={}{0}}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,0"/>
-                    <TextBlock Text="Fastboot Driver:" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,0"/>
-                    <TextBlock Text="{Binding FastbootDriverPresent, StringFormat={}{0}}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="ADB Driver:" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,8,0"/>
+                        <TextBlock Text="{Binding AdbDriverPresent, StringFormat={}{0}}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,16,0"/>
+                        <TextBlock Text="Fastboot Driver:" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,8,0"/>
+                        <TextBlock Text="{Binding FastbootDriverPresent, StringFormat={}{0}}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    </StackPanel>
                     <TextBlock Text="{Binding Recommendations}" TextWrapping="Wrap" Margin="0,8,0,0"
                                Foreground="{DynamicResource TextMutedBrush}"/>
                 </StackPanel>
             </Border>
 
-            <TextBlock Text="Official Driver Sources" FontSize="16" FontWeight="SemiBold"
+            <TextBlock Text="Official Driver Downloads" FontSize="16" FontWeight="SemiBold"
                        Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,12"/>
             <ItemsControl ItemsSource="{Binding Sources}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
-                            <StackPanel>
-                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
-                                           Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                <TextBlock Text="{Binding Notes}" Foreground="{DynamicResource TextSecondaryBrush}"
-                                           Margin="0,4,0,0"/>
-                                <TextBlock Text="{Binding Url}" Foreground="{DynamicResource PrimaryBrush}"
-                                           Margin="0,4,0,0" TextWrapping="Wrap"/>
-                            </StackPanel>
+                        <Border Style="{DynamicResource Card}" Margin="0,0,0,10" Padding="16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding Notes}" Foreground="{DynamicResource TextSecondaryBrush}"
+                                               FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{Binding Url}" Foreground="{DynamicResource PrimaryBrush}"
+                                               FontSize="11" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="Download"
+                                        Command="{Binding DownloadCommand}"
+                                        Style="{DynamicResource PrimaryButton}"
+                                        Padding="12,6" Margin="12,0,0,0"
+                                        ToolTip="Open official download page"/>
+                            </Grid>
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <TextBlock Text="Drivers are never installed automatically. Always download from official sources."
-                       Foreground="{DynamicResource TextMutedBrush}" FontSize="12" Margin="0,12,0,0"/>
+            <Border Style="{DynamicResource Card}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="Important" FontWeight="SemiBold" Foreground="{DynamicResource WarningBrush}"/>
+                    <TextBlock TextWrapping="Wrap" Margin="0,8,0,0"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Text="Drivers are never installed automatically. Click Download to open the official download page in your browser, then install manually. Only download from official manufacturer sources."/>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

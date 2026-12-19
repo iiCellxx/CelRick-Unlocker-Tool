@@ -332,6 +332,18 @@ namespace CelRickUnlockerTool.Services
                     SupportsAdbReset = true, SupportsFastbootReset = true,
                     FrpGuidanceNotes = "Use official OPPO account recovery. No unauthorized FRP bypass."
                 },
+                new DeviceProfile
+                {
+                    Brand = "OPPO", Model = "A78 5G", Codename = "oppoa785g", AndroidVersion = "13",
+                    Chipset = "Dimensity 700",
+                    SupportedConnectionModes = { "ADB", "Fastboot" },
+                    SupportedOperations = { "DeviceInfo", "AdbShell", "FactoryResetGuidance", "FastbootInfo" },
+                    RequiredDrivers = { "OPPO USB Driver", "Google USB Driver" },
+                    VerifiedProcedures = { "ADB factory reset (authorized)", "Fastboot device info", "Device info read" },
+                    KnownLimitations = { "OPPO Account / FRP requires official OPPO procedures. Bootloader unlock may not be officially supported." },
+                    SupportsAdbReset = true, SupportsFastbootReset = true,
+                    FrpGuidanceNotes = "Use official OPPO account recovery. No unauthorized FRP bypass."
+                },
 
                 // ---------- Vivo ----------
                 new DeviceProfile

@@ -38,10 +38,19 @@ CelRickUnlockerTool/
 │   ├── Services/                       # Detection, ADB, Fastboot, Drivers, Compatibility, History, Theme, Settings
 │   ├── Views/                          # All feature pages
 │   ├── ViewModels/                     # MVVM (MainViewModel + room for expansion)
-│   ├── Resources/Themes/               # Dark & Light themes
-│   └── Helpers/, Converters/
+│   ├── Resources/Styles.xaml           # Shared control styles (read colors from the active theme)
+│   ├── Resources/Themes/               # Dark & Light palettes (colors/brushes only)
+│   └── Converters/
 └── docs/
 ```
+
+## UI Layout
+
+- **Top:** brand tiles (click one to filter the model list and open that brand's tools; `?` opens About)
+- **Left:** searchable model list built from the compatibility profiles, with `adb` / `fastboot` tags
+- **Center:** function bars (Dashboard, Device information, FRP guidance, Factory reset, Compatibility) and the selected model's profile
+- **Right:** tabs (ADB, FASTBOOT, DRIVERS, LOGS, CONFIG), live USB/device rows, and the active page
+- **Theme:** charcoal panels with an amber accent. Palettes live in `Resources/Themes`, styles in `Resources/Styles.xaml`
 
 ## Implemented (Foundation + Scaffold)
 

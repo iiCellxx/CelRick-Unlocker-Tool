@@ -37,8 +37,14 @@ namespace CelRickUnlockerTool.Services
                 Source = new Uri(themePath, UriKind.Relative)
             };
 
+            var styles = new ResourceDictionary
+            {
+                Source = new Uri("Resources/Styles.xaml", UriKind.Relative)
+            };
+
             app.Resources.MergedDictionaries.Clear();
             app.Resources.MergedDictionaries.Add(dict);
+            app.Resources.MergedDictionaries.Add(styles);
         }
     }
 }

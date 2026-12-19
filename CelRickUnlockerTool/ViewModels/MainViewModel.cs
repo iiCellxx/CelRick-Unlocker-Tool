@@ -1,7 +1,10 @@
 using System;
+using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CelRickUnlockerTool.Models;
 using CelRickUnlockerTool.Services;
 using CelRickUnlockerTool.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,9 +16,33 @@ namespace CelRickUnlockerTool.ViewModels
         private readonly IThemeService _themeService;
         private readonly IDeviceDetectionService _deviceService;
         private readonly ILoggingService _logger;
+        private readonly ICompatibilityService _compat;
 
         [ObservableProperty]
         private UserControl? _currentPage;
+
+        // ---- Model list (left column) ----
+        [ObservableProperty]
+        private string _selectedBrand = string.Empty;
+
+        [ObservableProperty]
+        private string _searchText = string.Empty;
+
+        [ObservableProperty]
+        private string _modelHeader = "All models";
+
+        [ObservableProperty]
+        private bool _hasNoModels;
+
+        [ObservableProperty]
+        private DeviceProfile? _selectedProfile;
+
+        [ObservableProperty]
+        private string _selectedProfileSummary = "Select a model in the list to see its servicing profile.";
+
+        public ObservableCollection<DeviceProfile> ModelItems { get; } = new();
+
+        public string AppVersion => "v1.0.0";
 
         [ObservableProperty]
         private string _selectedNav = "Dashboard";
@@ -29,14 +56,67 @@ namespace CelRickUnlockerTool.ViewModels
         public MainViewModel(
             IThemeService themeService,
             IDeviceDetectionService deviceService,
-            ILoggingService logger)
+            ILoggingService logger,
+            ICompatibilityService compat)
         {
             _themeService = themeService;
             _deviceService = deviceService;
             _logger = logger;
+            _compat = compat;
+
+            LoadModels();
 
             _deviceService.DeviceChanged += OnDeviceChanged;
             NavigateToDashboard();
+        }
+
+        partial void OnSearchTextChanged(string value) => LoadModels();
+
+        partial void OnSelectedProfileChanged(DeviceProfile? value)
+        {
+            if (value == null)
+            {
+                SelectedProfileSummary = "Select a model in the list to see its servicing profile.";
+                return;
+            }
+
+            SelectedProfileSummary =
+                $"{value.Brand} {value.Model}\n" +
+                $"Android {value.AndroidVersion}\n" +
+                $"Chipset: {value.Chipset}\n" +
+                $"Modes: {string.Join(", ", value.SupportedConnectionModes)}\n" +
+                $"Drivers: {string.Join(", ", value.RequiredDrivers)}";
+        }
+
+        [RelayCommand]
+        private void ClearSearch() => SearchText = string.Empty;
+
+        private void LoadModels()
+        {
+            var source = string.IsNullOrWhiteSpace(SelectedBrand)
+                ? _compat.GetAllProfiles()
+                : _compat.GetProfilesByBrand(SelectedBrand);
+
+            var q = SearchText?.Trim() ?? string.Empty;
+
+            var filtered = source
+                .Where(p => q.Length == 0
+                    || p.Brand.Contains(q, StringComparison.OrdinalIgnoreCase)
+                    || p.Model.Contains(q, StringComparison.OrdinalIgnoreCase)
+                    || p.Codename.Contains(q, StringComparison.OrdinalIgnoreCase)
+                    || (p.Chipset ?? string.Empty).Contains(q, StringComparison.OrdinalIgnoreCase))
+                .OrderBy(p => p.Brand)
+                .ThenBy(p => p.Model)
+                .ToList();
+
+            ModelItems.Clear();
+            foreach (var profile in filtered)
+                ModelItems.Add(profile);
+
+            HasNoModels = filtered.Count == 0;
+            ModelHeader = string.IsNullOrWhiteSpace(SelectedBrand)
+                ? $"All models ({filtered.Count})"
+                : $"{SelectedBrand} ({filtered.Count})";
         }
 
         private void OnDeviceChanged(object? sender, Models.DeviceInfo? device)
@@ -116,6 +196,14 @@ namespace CelRickUnlockerTool.ViewModels
         }
 
         [RelayCommand]
+        private void NavigateToDriversDownload()
+        {
+            SelectedNav = "DriversDownload";
+            var page = new DriverManagementView { DataContext = GetViewModel<ViewModels.DriverManagementViewModel>() };
+            CurrentPage = page;
+        }
+
+        [RelayCommand]
         private void NavigateToCompatibility()
         {
             SelectedNav = "Compatibility";
@@ -151,6 +239,8 @@ namespace CelRickUnlockerTool.ViewModels
         private void NavigateToBrand(string brand)
         {
             SelectedNav = "BrandTools";
+            SelectedBrand = brand;
+            LoadModels();
 
             var vm = GetViewModel<ViewModels.BrandToolsViewModel>();
             vm.SetBrand(brand);

@@ -1,7 +1,7 @@
 <UserControl x:Class="CelRickUnlockerTool.Views.HardResetView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16">
         <StackPanel>
             <TextBlock Text="Hard Reset / Factory Reset" FontSize="24" FontWeight="Bold"
                        Foreground="{DynamicResource TextPrimaryBrush}"/>
