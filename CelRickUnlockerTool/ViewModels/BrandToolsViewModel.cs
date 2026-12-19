@@ -23,6 +23,7 @@ namespace CelRickUnlockerTool.ViewModels
     {
         private readonly ICompatibilityService _compatibilityService;
         private readonly IDeviceDetectionService _deviceService;
+        private readonly ISamsungDetectionService _samsungDetection;
         private readonly ILoggingService _logger;
 
         [ObservableProperty]
@@ -43,13 +44,31 @@ namespace CelRickUnlockerTool.ViewModels
         [ObservableProperty]
         private string _noDataMessage = string.Empty;
 
+        // Samsung detection results
+        [ObservableProperty]
+        private string _samsungDetectionStatus = "Not checked";
+
+        [ObservableProperty]
+        private string _samsungConnectionMode = "—";
+
+        [ObservableProperty]
+        private string _samsungModel = "—";
+
+        [ObservableProperty]
+        private string _samsungSerial = "—";
+
+        [ObservableProperty]
+        private bool _samsungDeviceDetected;
+
         public BrandToolsViewModel(
             ICompatibilityService compatibilityService,
             IDeviceDetectionService deviceService,
+            ISamsungDetectionService samsungDetection,
             ILoggingService logger)
         {
             _compatibilityService = compatibilityService;
             _deviceService = deviceService;
+            _samsungDetection = samsungDetection;
             _logger = logger;
         }
 
@@ -57,6 +76,29 @@ namespace CelRickUnlockerTool.ViewModels
         {
             Brand = brand;
             LoadBrandTools();
+
+            if (brand.Equals("Samsung", StringComparison.OrdinalIgnoreCase))
+            {
+                DetectSamsungAsync();
+            }
+        }
+
+        private async void DetectSamsungAsync()
+        {
+            try
+            {
+                var info = await _samsungDetection.DetectSamsungDeviceAsync();
+                SamsungDeviceDetected = info.IsDetected;
+                SamsungDetectionStatus = info.IsDetected ? "DETECTED" : "NOT DETECTED";
+                SamsungConnectionMode = info.ConnectionMode;
+                SamsungModel = info.Model;
+                SamsungSerial = info.SerialNumber;
+            }
+            catch (Exception ex)
+            {
+                SamsungDetectionStatus = "ERROR";
+                _logger.Error("Samsung detection failed", ex);
+            }
         }
 
         private void LoadBrandTools()
@@ -119,6 +161,36 @@ namespace CelRickUnlockerTool.ViewModels
 
             AddTool("Device Compatibility", $"View all verified {Brand} model profiles.",
                 "Compatibility", true, "SecondaryButton", () => NavigateToCompatibility());
+
+            // Samsung-specific detection tools
+            if (Brand.Equals("Samsung", StringComparison.OrdinalIgnoreCase))
+            {
+                AddTool("Detect Samsung Device", "Scan ADB, MTP, Download/Odin, and EDL modes for Samsung devices.",
+                    "SamsungDetect", true, "PrimaryButton", () => DetectSamsungAsync());
+
+                AddTool("Check Samsung Drivers", "Verify Samsung USB driver and VC++ 2015 are installed.",
+                    "SamsungDriver", true, "SecondaryButton", () => CheckSamsungDriversAsync());
+            }
+        }
+
+        private async void CheckSamsungDriversAsync()
+        {
+            try
+            {
+                var status = await _samsungDetection.CheckSamsungDriversAsync();
+                var msg = status.Message + "\n\nRecommendations:\n• " +
+                    string.Join("\n• ", status.Recommendations);
+                SamsungDetectionStatus = status.Message;
+                MessageBox.Show(msg, "Samsung Driver Status",
+                    MessageBoxButton.OK, status.Recommendations.Count == 0
+                        ? MessageBoxImage.Information : MessageBoxImage.Warning);
+            }
+            catch (Exception ex)
+            {
+                _logger.Error("Samsung driver check failed", ex);
+                MessageBox.Show($"Driver check failed: {ex.Message}", "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void AddTool(string name, string description, string operationKey,

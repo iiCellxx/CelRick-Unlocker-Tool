@@ -24,6 +24,7 @@ namespace CelRickUnlockerTool
             services.AddSingleton<ILoggingService, LoggingService>();
             services.AddSingleton<ISettingsService, SettingsService>();
             services.AddSingleton<IDeviceDetectionService, DeviceDetectionService>();
+            services.AddSingleton<ISamsungDetectionService, SamsungDetectionService>();
             services.AddSingleton<IAdbService, AdbService>();
             services.AddSingleton<IFastbootService, FastbootService>();
             services.AddSingleton<IDriverService, DriverService>();
