@@ -1,0 +1,72 @@
+<UserControl x:Class="CelRickUnlockerTool.Views.DeviceInfoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+        <StackPanel>
+            <TextBlock Text="Device Information" FontSize="24" FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Details reported by the connected Android device"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,20"/>
+
+            <Button Content="Refresh" Style="{DynamicResource PrimaryButton}"
+                    Command="{Binding RefreshCommand}" HorizontalAlignment="Left" Margin="0,0,0,16"/>
+
+            <Border Style="{DynamicResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Manufacturer" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Manufacturer}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Brand" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Brand}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Model" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Model}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Codename" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Codename}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Android Version" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding AndroidVersion}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Build Number" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding BuildNumber}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Serial Number" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SerialNumber}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="CPU Architecture" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding CpuArchitecture}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+
+                    <TextBlock Grid.Row="8" Grid.Column="0" Text="Connection Mode" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Grid.Row="8" Grid.Column="1" Text="{Binding ConnectionMode}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+
+                    <TextBlock Grid.Row="9" Grid.Column="0" Text="Status" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Grid.Row="9" Grid.Column="1" Text="{Binding Status}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+
+                    <TextBlock Grid.Row="10" Grid.Column="0" Text="Authorized" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Grid.Row="10" Grid.Column="1" Text="{Binding Authorized}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{DynamicResource Card}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="Chipset" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6"/>
+                    <TextBlock Text="{Binding Chipset}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

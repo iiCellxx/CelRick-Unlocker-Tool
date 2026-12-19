@@ -1,0 +1,66 @@
+<UserControl x:Class="CelRickUnlockerTool.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+        <StackPanel MaxWidth="640">
+            <TextBlock Text="Settings" FontSize="24" FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Application preferences" Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,24"/>
+
+            <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Appearance" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                    <CheckBox x:Name="ChkDark" Content="Dark theme"
+                              Foreground="{DynamicResource TextPrimaryBrush}"
+                              IsChecked="{Binding IsDarkTheme}" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,4,0,0" FontSize="12"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Device Monitoring" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                    <CheckBox x:Name="ChkAutoRefresh" Content="Auto-refresh connected devices"
+                              Foreground="{DynamicResource TextPrimaryBrush}"
+                              IsChecked="{Binding AutoRefreshDevices}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBlock Text="Interval (seconds):" VerticalAlignment="Center" Margin="0,0,8,0"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBox x:Name="TxtInterval" Width="60" Style="{DynamicResource ModernTextBox}"
+                                 Text="{Binding RefreshIntervalSeconds}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Tools Paths" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                    <TextBlock Text="ADB executable" Foreground="{DynamicResource TextMutedBrush}"/>
+                    <TextBox x:Name="TxtAdb" Style="{DynamicResource ModernTextBox}" Margin="0,4,0,12"
+                             Text="{Binding AdbPath}"/>
+                    <TextBlock Text="Fastboot executable" Foreground="{DynamicResource TextMutedBrush}"/>
+                    <TextBox x:Name="TxtFastboot" Style="{DynamicResource ModernTextBox}" Margin="0,4,0,0"
+                             Text="{Binding FastbootPath}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Safety" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                    <CheckBox x:Name="ChkConfirm" Content="Always confirm destructive operations"
+                              Foreground="{DynamicResource TextPrimaryBrush}"
+                              IsChecked="{Binding ConfirmDestructiveOperations}"/>
+                </StackPanel>
+            </Border>
+
+            <Button Content="Save Settings" Style="{DynamicResource PrimaryButton}"
+                    Command="{Binding SaveCommand}" HorizontalAlignment="Left"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

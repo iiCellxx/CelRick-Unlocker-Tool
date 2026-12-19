@@ -1,0 +1,62 @@
+<UserControl x:Class="CelRickUnlockerTool.Views.BrandToolsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+        <StackPanel>
+            <TextBlock Text="{Binding Brand}" FontSize="28" FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+            <TextBlock Text="{Binding BrandInfo}" Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,0,0,24" TextWrapping="Wrap"/>
+
+            <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="No Verified Profiles" FontWeight="SemiBold"
+                               Foreground="{DynamicResource WarningBrush}"
+                               Visibility="{Binding NoProfiles, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                    <TextBlock Text="{Binding NoDataMessage}" Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,8,0,0" TextWrapping="Wrap"
+                               Visibility="{Binding NoProfiles, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Available Tools" FontSize="18" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+
+            <ItemsControl ItemsSource="{Binding Tools}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{DynamicResource Card}" Margin="0,0,16,16" Width="320" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="16"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" FontSize="13"
+                                           Margin="0,0,0,16"/>
+                                <Button Content="{Binding Name}" 
+                                        Command="{Binding Command}"
+                                        IsEnabled="{Binding IsAvailable}"
+                                        Style="{DynamicResource SecondaryButton}"
+                                        HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border Style="{DynamicResource Card}" Margin="0,24,0,0">
+                <StackPanel>
+                    <TextBlock Text="Security Notice" FontWeight="SemiBold"
+                               Foreground="{DynamicResource WarningBrush}"/>
+                    <TextBlock TextWrapping="Wrap" Margin="0,8,0,0"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Text="All operations are performed only on devices you own or are authorized to service. No unauthorized FRP bypass, account takeover, or anti-theft defeat methods are supported."/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <!-- ApplicationIcon>Resources\Icons\app.ico</ApplicationIcon -->
+    <AssemblyName>CelRickUnlockerTool</AssemblyName>
+    <RootNamespace>CelRickUnlockerTool</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Almario Cel Rick</Authors>
+    <Company>CelRick</Company>
+    <Product>CelRick Unlocker Tool</Product>
+    <Description>Professional Android Device Servicing, Diagnostics &amp; Recovery Utility</Description>
+    <Copyright>Copyright © 2026 CelRick</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\Icons\**" />
+    <Resource Include="Resources\Icons\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,51 @@
+<UserControl x:Class="CelRickUnlockerTool.Views.LogsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="Logs &amp; History" FontSize="24" FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Local operation history (no passwords or credentials are stored)"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <DockPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBox x:Name="SearchBox" Style="{DynamicResource ModernTextBox}"
+                     Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                     Width="220" VerticalAlignment="Center"/>
+            <TextBlock Text="Search:" Foreground="{DynamicResource TextSecondaryBrush}"
+                       VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <Button Content="Refresh" Style="{DynamicResource PrimaryButton}"
+                    DockPanel.Dock="Right" Command="{Binding RefreshCommand}" Margin="8,0,0,0"/>
+            <Button Content="Export Report" Style="{DynamicResource SecondaryButton}"
+                    DockPanel.Dock="Right" Command="{Binding ExportCommand}" Margin="8,0,0,0"/>
+            <Button Content="Clear History" Style="{DynamicResource DangerButton}"
+                    DockPanel.Dock="Right" Command="{Binding ClearCommand}" Margin="8,0,0,0"/>
+        </DockPanel>
+
+        <DataGrid x:Name="LogGrid" Grid.Row="2"
+                  ItemsSource="{Binding Logs}"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  Background="{DynamicResource SurfaceBrush}"
+                  Foreground="{DynamicResource TextPrimaryBrush}"
+                  BorderBrush="{DynamicResource BorderBrush}"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Time" Binding="{Binding Timestamp, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="150"/>
+                <DataGridTextColumn Header="Operation" Binding="{Binding OperationName}" Width="160"/>
+                <DataGridTextColumn Header="Device" Binding="{Binding DeviceBrand}" Width="100"/>
+                <DataGridTextColumn Header="Model" Binding="{Binding DeviceModel}" Width="120"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding StatusDisplay}" Width="90"/>
+                <DataGridTextColumn Header="Duration" Binding="{Binding DurationDisplay}" Width="90"/>
+                <DataGridTextColumn Header="Error" Binding="{Binding ErrorMessage}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

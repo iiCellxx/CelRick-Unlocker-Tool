@@ -1,0 +1,55 @@
+<UserControl x:Class="CelRickUnlockerTool.Views.FastbootToolsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Fastboot Tools" FontSize="24" FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Fastboot detection and authorized diagnostics. Bootloader unlock / flashing requires explicit verification."
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,16"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{DynamicResource Card}" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding AvailabilityText}" VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,20,0"/>
+                <Button Content="Check Fastboot" Style="{DynamicResource SecondaryButton}"
+                        Command="{Binding CheckFastbootCommand}" Margin="0,0,8,0"/>
+                <Button Content="List Devices" Style="{DynamicResource PrimaryButton}"
+                        Command="{Binding ListDevicesCommand}"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Style="{DynamicResource Card}" Margin="0,0,0,12">
+            <DockPanel>
+                <TextBlock Text="fastboot " VerticalAlignment="Center" Margin="0,0,4,0"
+                           Foreground="{DynamicResource TextMutedBrush}"/>
+                <Button Content="Run" Style="{DynamicResource PrimaryButton}"
+                        DockPanel.Dock="Right" Command="{Binding RunCommand}" Margin="8,0,0,0"/>
+                <TextBox x:Name="CmdInput" Style="{DynamicResource ModernTextBox}"
+                         Text="{Binding CommandInput}"/>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="3" Style="{DynamicResource Card}">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Output" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                <TextBox x:Name="OutputBox" IsReadOnly="True" TextWrapping="Wrap"
+                         AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                         Background="{DynamicResource SurfaceElevatedBrush}"
+                         Foreground="{DynamicResource TextPrimaryBrush}"
+                         FontFamily="Consolas" FontSize="12"
+                         BorderThickness="0"
+                         Text="{Binding OutputText}"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

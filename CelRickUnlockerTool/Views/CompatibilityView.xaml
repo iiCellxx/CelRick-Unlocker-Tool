@@ -1,0 +1,60 @@
+<UserControl x:Class="CelRickUnlockerTool.Views.CompatibilityView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Device Compatibility" FontSize="24" FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Verified brand and model profiles with supported servicing operations"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+
+            <!-- Brand & Model Selection -->
+            <Border Style="{DynamicResource Card}" Margin="0,16,0,0">
+                <StackPanel Margin="16">
+                    <TextBlock Text="Select Brand &amp; Model" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="Brand:" VerticalAlignment="Center" Margin="0,0,10,0"
+                                   Foreground="{DynamicResource TextMutedBrush}"/>
+                        <ComboBox x:Name="BrandCombo" Width="200" Margin="0,0,20,0"
+                                  SelectionChanged="BrandCombo_SelectionChanged"/>
+                        <TextBlock Text="Model:" VerticalAlignment="Center" Margin="0,0,10,0"
+                                   Foreground="{DynamicResource TextMutedBrush}"/>
+                        <ComboBox x:Name="ModelCombo" Width="200" SelectionChanged="ModelCombo_SelectionChanged"/>
+                    </StackPanel>
+                    <TextBlock x:Name="UnlockInfo" TextWrapping="Wrap" Margin="0,12,0,0"
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Full Profile List -->
+            <TextBlock Text="All Verified Profiles" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,16,0,8"/>
+            <DataGrid x:Name="ProfileGrid" Grid.Row="1"
+                      AutoGenerateColumns="False" IsReadOnly="True"
+                      Background="{DynamicResource SurfaceBrush}"
+                      Foreground="{DynamicResource TextPrimaryBrush}"
+                      BorderBrush="{DynamicResource BorderBrush}"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      RowBackground="{DynamicResource CardBrush}"
+                      AlternatingRowBackground="{DynamicResource SurfaceElevatedBrush}"
+                      CanUserAddRows="False" CanUserDeleteRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Brand" Binding="{Binding Brand}" Width="120"/>
+                    <DataGridTextColumn Header="Model" Binding="{Binding Model}" Width="140"/>
+                    <DataGridTextColumn Header="Android" Binding="{Binding AndroidVersion}" Width="90"/>
+                    <DataGridTextColumn Header="Chipset" Binding="{Binding Chipset}" Width="*"/>
+                    <DataGridTextColumn Header="ADB Reset" Binding="{Binding SupportsAdbReset}" Width="80"/>
+                    <DataGridTextColumn Header="FB Reset" Binding="{Binding SupportsFastbootReset}" Width="80"/>
+                    <DataGridTextColumn Header="Unlockable" Binding="{Binding IsUnlockable}" Width="90"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</UserControl>
